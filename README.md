@@ -1,8 +1,8 @@
 # Dream Machine Clave
 
-A drum machine that starts from the clave. Ten columns of steps roll toward the horizon: the first two always play the Latin clave you choose, and the other eight are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
+A drum machine that starts from the clave. Ten columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other eight are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
 
-Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
+Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V) · [Support the project](https://buymeacoffee.com/cafecanela)
 
 ![Ten columns of grainy color rolling from dark waves up to a sunset, with the controls below](screenshot.jpg)
 
@@ -29,7 +29,7 @@ Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
 | Start and stop | the play button or space |
 | Scratch | while it plays, hold or drag the columns |
 | Move through the loop | when stopped, drag an empty step |
-| Play the sounds | tap the numbered suns, or keys 1 to 9 and 0 |
+| Play the sounds | tap the numbered suns, or keys 1 to 8 (9 and 0 play the clave tracks I and II) |
 | Record onto the columns | the round button or R, then play the sounds |
 | Clear one track | pull its numbered ball down |
 | Choose a sound for a track | tap its name in the mixer |
@@ -38,6 +38,12 @@ Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
 | Undo and redo | Ctrl+Z and Ctrl+Shift+Z |
 
 The orange band marks beat 1. Your rhythm is saved in the browser.
+
+## Support
+
+If you find Dream Machine Clave useful, you can support its development with a voluntary contribution:
+
+**https://buymeacoffee.com/cafecanela**
 
 ## Run it on your computer
 

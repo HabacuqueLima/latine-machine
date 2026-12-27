@@ -67,7 +67,8 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:var(--h);b
 input::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ink)}
 .t{display:grid;grid-template-columns:var(--h) minmax(0,1.2fr) minmax(0,1fr) 34px repeat(4,24px);gap:0 4px;align-items:center}
 .pad{display:grid;place-items:center;touch-action:none}
-.pad span{width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--f);font-size:11px;line-height:20px;text-align:center;box-shadow:0 0 0 1px #1b181455}.pad:active span{background:var(--ink);color:var(--paper)}
+.pad span{width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--f);font-size:11px;line-height:20px;text-align:center;box-shadow:0 0 0 1px #1b181455}.roman{text-transform:none;font-family:Georgia,"Times New Roman",serif;font-weight:600}.pad .roman{font-size:12px}
+.pad:active span{background:var(--ink);color:var(--paper)}
 .t>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t input{margin-right:0;width:calc(100% + 9px)}
 select{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;width:100%;font-size:16px;transform:scale(.82)}#kit{flex:0 1 auto;width:auto;transform:scale(.9);transform-origin:right;text-align:right;text-align-last:right;padding-right:16px;background:linear-gradient(45deg,#0000 50%,var(--ink) 0) calc(100% - 4px) 50%/5px 5px no-repeat,linear-gradient(-45deg,#0000 50%,var(--ink) 0) 100% 50%/5px 5px no-repeat}option{color:#1b1814;background:#eee5d2}
@@ -75,6 +76,7 @@ select{appearance:none;-webkit-appearance:none;text-align:center;text-align-last
 .m{color:#1b1814b0}
 
 details{text-transform:none}summary{cursor:pointer;min-height:var(--h);text-transform:lowercase}details p{margin:0 0 8px;max-width:68ch;line-height:1.55}
+.support{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:16px;display:grid;gap:10px;text-align:center}.support h2{font:500 14px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;margin:0}.support p{max-width:42ch;margin:0 auto}.support a{justify-self:center;padding:12px 20px;border:1px solid var(--ink);border-radius:999px;background:#ffdd00;color:#171717;text-decoration:none;font-weight:500}
 @media(pointer:coarse){#panel{--h:40px}.t{grid-template-columns:var(--h) minmax(0,1.2fr) minmax(0,.9fr) 34px repeat(4,27px);gap:0 3px}.set button{min-width:38px}}
 @media(min-width:700px){#panel{max-width:860px;grid-template-columns:repeat(2,minmax(0,1fr))}header,#right,details{grid-column:1/-1}}
 @media(min-width:1040px){#panel{max-width:1160px;grid-template-columns:repeat(3,minmax(0,1fr))}#right{grid-column:auto}}
@@ -110,14 +112,14 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 <div class="line"><label for="kit">kit</label><select id="kit"></select></div>
 <div class="big"><label>clave</label><p id="name" aria-live="polite"></p></div>
 <div class="line" role="group" aria-label="Clave direction"><span id="dirl">direction</span><div class="set"><button id="dir0">3-2</button><button id="dir1">2-3</button></div></div>
-<div class="line" role="group" aria-label="What track 2 plays"><span>track 2</span><div class="set" id="seconds"></div></div>
+<div class="line" role="group" aria-label="What track II plays"><span>track <span class="roman">II</span></span><div class="set" id="seconds"></div></div>
 <div id="claves" role="group" aria-label="Clave"></div>
 </div>
 <div class="col">
 <div class="pair big"><label for="bpm">bpm <b id="bpmv"></b><input id="bpm" type="range" min="40" max="220"></label><label for="swing">swing <b id="swingv"></b><input id="swing" type="range" min="0" max="60"></label></div>
 <div class="line" role="group" aria-label="Loop length"><span>loop, in beats</span><div class="set" id="bars"></div></div>
 <div class="line" role="group" aria-label="Beats on screen"><span>beats on screen</span><div class="set" id="views"></div></div>
-<div class="acts"><button id="undo">undo</button><button id="redo">redo</button><button id="clear" title="Clears tracks 3 to 10. The clave stays">clear</button><button id="tap">tap</button><button id="click" class="m" aria-pressed="false" title="Metronome">click</button><button id="zero">rewind</button></div>
+<div class="acts"><button id="undo">undo</button><button id="redo">redo</button><button id="clear" title="Clears tracks 1 to 8. The clave stays">clear</button><button id="tap">tap</button><button id="click" class="m" aria-pressed="false" title="Metronome">click</button><button id="zero">rewind</button></div>
 <div class="line" role="group" aria-label="Delay division"><span>delay</span><div class="set" id="divs"></div></div>
 <div class="pair"><label for="dv">delay volume <b id="dvv"></b><input id="dv" type="range" min="0" max="100"></label><label for="rv">reverb volume <b id="rvv"></b><input id="rv" type="range" min="0" max="100"></label></div>
 <label for="rev">reverb time <b id="revv"></b><input id="rev" type="range" min="0.2" max="6" step="0.1"></label>
@@ -125,8 +127,9 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 <div class="col" id="right"><div id="tracks"></div></div>
 <details><summary>help</summary>
 <p>The columns roll upward and each block sounds when its top edge reaches the line. With "hit" selected, tap a block to add or remove a hit; with the belt stopped, drag a hit up or down to make it louder or softer. Pick a number and tap a beat to split only that beat into that many steps. With "hit" selected, the underlined number shows how the last beat you touched is split. The select on each track splits the whole track.</p>
-<p>Tap the name of a track to give it a sound from any kit; the others go on following the kit. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks 1 and 2 follow the clave and cannot be written on; changing the clave never touches tracks 3 to 10. Track 2 can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
-<p>Keys: space plays, 1 to 9 and 0 play the sounds, R records them onto the columns, Ctrl+Z undoes.</p></details>
+<p>Tap the name of a track to give it a sound from any kit; the others go on following the kit. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks I and II follow the clave and cannot be written on; changing the clave never touches tracks 1 to 8. Track II can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
+<p>Keys: space plays, 1 to 8 play the sounds, 9 and 0 play I and II, R records them onto the columns, Ctrl+Z undoes.</p></details>
+<div class="support"><h2>enjoying dream machine clave?</h2><p>if you enjoy this project, consider supporting its development.</p><a href="https://buymeacoffee.com/cafecanela" target="_blank" rel="noopener noreferrer">support this project</a><p>thank you for keeping independent projects alive.</p></div>
 </section>
 </main>
 <dialog id="pick" aria-label="Choose a sound"></dialog>
@@ -140,7 +143,7 @@ let VIEW=VIEWS[8];
 const DIVISIONS=[1,2,3,4,6,8];   // steps a beat can be split into
 const BARS=[1,2,4,8], SOFT=.2, LOUD=1.5;
 const BRAKE=.9, HOLD=220;        // seconds of tape stop; milliseconds of contact that hold the belt while it plays
-/* One cycle is 4 beats: 16 steps are 4 per beat, 12 steps are 3 per beat. a = what track 2 answers with */
+/* One cycle is 4 beats: 16 steps are 4 per beat, 12 steps are 3 per beat. a = what track II answers with */
 const CASCARA='x.xx.x.xx.x.xx.x', BEMBE='x.x.xx.x.x.x', twice=s=>s+s;
 const CLAVES={
  son:{name:'son',p:'x..x..x...x.x...',a:CASCARA},
@@ -151,7 +154,7 @@ const CLAVES={
  tresillo:{name:'tresillo',p:twice('x..x..x.'),a:'..x...x...x...x.'},
  habanera:{name:'habanera',p:twice('x..xx.x.'),a:'x...x...x...x...'},
  cinquillo:{name:'cinquillo',p:twice('x.xx.xx.'),a:twice('x..x..x.')},
- // two voices of an agogô: track 1 is the high bell, track 2 the low one. The buttons pick version 1 or 2
+ // two voices of an agogô: track I is the high bell, track II the low one. The buttons pick version 1 or 2
  ijexa:{name:'ijexá',agogo:true,v:[[twice('x...x...'),twice('......x.')],[twice('x.......'),twice('....x.x.')]]},
  son12:{name:'son 12/8',p:'x.x.x..x.x..',a:BEMBE},
  rumba12:{name:'rumba 12/8',p:'x.x..x.x.x..',a:BEMBE},
@@ -166,6 +169,7 @@ const TRACKS=[
  ['#35ab4c','#1b1814',80,-20],['#f6e7c8','#1b1814',60,20]
 ].map(([color,fg,vol,pan])=>({color,fg,vol,pan}));
 const N=TRACKS.length, OWN=2; // the first two belong to the clave
+const label=i=>i<OWN?['I','II'][i]:i-OWN+1; // Roman numerals for the clave, 1 to 8 for the written tracks
 
 /* ---------- State. t[track][beat] = strengths of the steps in that beat ---------- */
 const $=i=>document.getElementById(i), none=n=>Array(n).fill(0), KEY='dream-machine-clave-1';
@@ -195,7 +199,7 @@ const travel=(a,b)=>{if(!a.length)return;b.push(snap());Object.assign(st,JSON.pa
 const turn=s=>s.slice(s.length/2)+s.slice(0,s.length/2);
 const cut=s=>{const n=s.length/4;return[0,1,2,3].map(b=>[...s.slice(b*n,b*n+n)].map(c=>+(c==='x')))};
 let guide;
-function setGuide(){const C=CLAVES[st.clave],f=s=>cut(st.flip?turn(s):s);const quiet=g=>g.map(b=>none(b.length)); // track 2 switched off
+function setGuide(){const C=CLAVES[st.clave],f=s=>cut(st.flip?turn(s):s);const quiet=g=>g.map(b=>none(b.length)); // track II switched off
  if(C.agogo){guide=C.v[st.flip].map(cut);if(st.second==='off')guide[1]=quiet(guide[1]);return}
  guide=[f(C.p),st.second==='answer'?f(C.a):st.second==='double'?f(C.p):st.second==='off'?quiet(f(C.p)):[[1],[1],[1],[1]]]}
 const mod=(a,b)=>(a%b+b)%b, beats=()=>st.bars*4;
@@ -341,7 +345,7 @@ async function pad(i){
 const PULL=26, pulls=none(N); // pixels to pull; how far each ball is now
 function clearTrack(i){
  if(i<OWN)return locked();const t=st.t[i-OWN];if(!t.some(b=>b.some(Boolean)))return;
- navigator.vibrate?.(8);remember();st.t[i-OWN]=t.map(b=>none(b.length));ui();note(`Track ${i+1} cleared. Undo brings it back.`,3000);
+ navigator.vibrate?.(8);remember();st.t[i-OWN]=t.map(b=>none(b.length));ui();note(`Track ${label(i)} cleared. Undo brings it back.`,3000);
 }
 // returns true when the pull is complete
 function pull(i,dy){pulls[i]=Math.max(0,Math.min(PULL,dy));dirty=true;if(dy<PULL)return false;pulls[i]=0;clearTrack(i);return true}
@@ -472,7 +476,7 @@ function draw(){
  const r=Math.min(colW()*.36,15*D);g.textAlign='center';g.textBaseline='middle';
  for(let i=0;i<N;i++){const T=TRACKS[i],x=(colX(i)+colX(i+1))/2,y=y0-r*1.35+pulls[i]*D,q=r*(1+.25*T.glow);
   g.drawImage(suns[i<OWN?0:1],x-q,y-q,q*2,q*2);if(T.glow>.02){g.globalAlpha=Math.min(1,T.glow*1.2);g.drawImage(suns[2],x-q,y-q,q*2,q*2);g.globalAlpha=1}
-  g.fillStyle=T.glow>.4?'#1b1814':sunOf(i)[2];g.font=`500 ${Math.round(r*.95)}px Inter,Arial,sans-serif`;g.fillText(i+1,x,y+D*.5)}
+  g.fillStyle=T.glow>.4?'#1b1814':sunOf(i)[2];g.font=i<OWN?`600 ${Math.round(r*1.12)}px Georgia,"Times New Roman",serif`:`500 ${Math.round(r*.98)}px Inter,Arial,sans-serif`;g.fillText(label(i),x,y+D*.5)}
 }
 /* touch and mouse: tap = hit or split, drag a hit = strength, drag elsewhere = roll */
 let tool=0;const fingers=new Map();
@@ -483,7 +487,7 @@ function find(e){
 }
 function split(i,b,n){const c=cell(i,b);if(c.length===n)return c;const o=none(n);c.forEach((v,k)=>{if(v){const j=Math.min(n-1,Math.round(k*n/c.length));o[j]=Math.max(o[j],v)}});return o}
 const setBeat=(i,b,v)=>{st.t[i-OWN][mod(b,beats())]=v};
-const locked=()=>note('Tracks 1 and 2 follow the clave. Change it in the panel below.',3500);
+const locked=()=>note('Tracks I and II follow the clave. Change it in the panel below.',3500);
 function act({i,b,k}){
  picked={i,b};dirty=true;if(i<OWN){lights();return locked()}
  if(tool){if(cell(i,b).length===tool)return;remember();setBeat(i,b,split(i,b,tool))}
@@ -538,14 +542,14 @@ const glyph=p=>`<svg viewBox="0 0 ${p.length*10} 10" preserveAspectRatio="none" 
 const glyph2=([a,b])=>`<svg viewBox="0 0 ${a.length*10} 10" preserveAspectRatio="none" aria-hidden="true">${[...a].map((c,i)=>{const l=b[i]==='x',h=c==='x';return`<rect x="${i*10+1}" y="${h?0:l?5:4}" width="8" height="${h||l?5:2}" fill="currentColor"${h||l?'':' opacity=".45"'}/>`}).join('')}</svg>`;
 $('tools').innerHTML='<button id="tool0" title="Tap adds or removes a hit">hit</button><span>split beat</span>'+DIVISIONS.map(n=>`<button id="tool${n}" aria-label="Split a beat into ${n}" title="Tap a beat to split it into ${n}">${n}</button>`).join('');
 $('claves').innerHTML=Object.entries(CLAVES).map(([k,C])=>`<button id="c-${k}">${C.name}<i></i></button>`).join('');
-$('seconds').innerHTML=SECONDS.map(k=>`<button id="s-${k}" title="Tap again to switch track 2 off">${k}</button>`).join('');
+$('seconds').innerHTML=SECONDS.map(k=>`<button id="s-${k}" title="Tap again to switch track II off">${k}</button>`).join('');
 $('bars').innerHTML=BARS.map(n=>`<button id="bars${n}">${n*4}</button>`).join('');
 $('views').innerHTML=Object.keys(VIEWS).map(n=>`<button id="view${n}">${n}</button>`).join('');
 $('kit').innerHTML=[['recordings',0],['synthesis',1]].map(([g,y])=>`<optgroup label="${g}">${Object.entries(KITS).filter(([,x])=>+!!x.synth===y).map(([k,x])=>`<option value="${k}">${x.name}</option>`).join('')}</optgroup>`).join('');
 $('divs').innerHTML=Object.keys(DIVS).map((k,i)=>`<button id="div${i}">${k}</button>`).join('');
-$('tracks').innerHTML=TRACKS.map((T,i)=>`<div class="t" style="--c:${T.color};--f:${T.fg}"><button class="pad" id="pad${i}" aria-label="Play Track ${i+1}"><span>${i+1}</span></button><button class="snd" id="nm${i}" aria-haspopup="dialog"></button><input id="vol${i}" type="range" min="0" max="100" aria-label="Track ${i+1} volume">${i<OWN?'<span class="lock" title="Follows the clave">clave</span>':`<select id="len${i}" aria-label="Track ${i+1}: steps per beat" title="Steps per beat, whole track"><option value="0" disabled>mix</option>${DIVISIONS.map(n=>`<option>${n}</option>`).join('')}</select>`}${[['d','delay'],['r','reverb'],['m','mute'],['s','solo']].map(([k,n])=>`<button class="m" id="${k}${i}" aria-label="Track ${i+1} ${n}" title="${n}">${k}</button>`).join('')}</div>`).join('');
+$('tracks').innerHTML=TRACKS.map((T,i)=>`<div class="t" style="--c:${T.color};--f:${T.fg}"><button class="pad" id="pad${i}" aria-label="Play Track ${label(i)}"><span${i<OWN?' class="roman"':''}>${label(i)}</span></button><button class="snd" id="nm${i}" aria-haspopup="dialog"></button><input id="vol${i}" type="range" min="0" max="100" aria-label="Track ${label(i)} volume">${i<OWN?'<span class="lock" title="Follows the clave">clave</span>':`<select id="len${i}" aria-label="Track ${label(i)}: steps per beat" title="Steps per beat, whole track"><option value="0" disabled>mix</option>${DIVISIONS.map(n=>`<option>${n}</option>`).join('')}</select>`}${[['d','delay'],['r','reverb'],['m','mute'],['s','solo']].map(([k,n])=>`<button class="m" id="${k}${i}" aria-label="Track ${label(i)} ${n}" title="${n}">${k}</button>`).join('')}</div>`).join('');
 function ui(){
- VIEW=VIEWS[st.view];$('kit').value=st.kit;TRACKS.forEach((_,i)=>{const two=i<OWN&&CLAVES[st.clave].agogo,x=st.snd[i],from=x&&x.k!==homeKit(i)?' \u00b7 '+KITS[x.k].name:'',n=two?['Agog\u00f4 High','Agog\u00f4 Low'][i]:nameOf(i)+from;$('nm'+i).textContent=$('nm'+i).title=n;$('nm'+i).setAttribute('aria-label',`Track ${i+1} sound: ${n}`);$('pad'+i).setAttribute('aria-label','Play '+n)});Object.keys(VIEWS).forEach(n=>press('view'+n,+n===st.view));
+ VIEW=VIEWS[st.view];$('kit').value=st.kit;TRACKS.forEach((_,i)=>{const two=i<OWN&&CLAVES[st.clave].agogo,x=st.snd[i],from=x&&x.k!==homeKit(i)?' \u00b7 '+KITS[x.k].name:'',n=two?['Agog\u00f4 High','Agog\u00f4 Low'][i]:nameOf(i)+from;$('nm'+i).textContent=$('nm'+i).title=n;$('nm'+i).setAttribute('aria-label',`Track ${label(i)} sound: ${n}`);$('pad'+i).setAttribute('aria-label','Play '+n)});Object.keys(VIEWS).forEach(n=>press('view'+n,+n===st.view));
  setGuide();const C=CLAVES[st.clave],two=!!C.agogo,same=!two&&turn(C.p)===C.p;
  $('name').textContent=C.name;for(const[k,c]of Object.entries(CLAVES)){press('c-'+k,k===st.clave);$('c-'+k).lastElementChild.innerHTML=c.agogo?glyph2(c.v[st.flip]):glyph(st.flip?turn(c.p):c.p)}
  $('dirl').textContent=two?'version':'direction';$('dir0').textContent=two?'1':'3-2';$('dir1').textContent=two?'2':'2-3';
@@ -561,7 +565,7 @@ let picking=0,folder=null;
 function pickUi(){
  const i=picking,two=n=>String(n).padStart(2,'0'),cur=soundOf(i),kits=Object.entries(KITS).sort((a,b)=>!!a[1].synth-!!b[1].synth);
  const head=(t,back)=>`<div class="head">${back?'<button data-back aria-label="Back to folders">\u2190</button>':''}<b>${t}</b><button data-done>done</button></div>`;
- $('pick').innerHTML='<div class="in">'+(folder===null?head(`track ${i+1} \u00b7 ${nameOf(i)}`)+(st.snd[i]?`<button class="own" data-own>${i<OWN?'back to the clave sound':'follow the kit again'} (${KITS[homeKit(i)].name})</button>`:'')+['recordings','synthesis'].map((g,n)=>`<h2>${g}</h2><div class="list folders">${kits.map(([k,x],m)=>!!x.synth===!!n?`<button data-kit="${k}"${k===cur.k?' aria-current="true"':''}><i>${two(m+1)}</i>${x.name}</button>`:'').join('')}</div>`).join('')
+ $('pick').innerHTML='<div class="in">'+(folder===null?head(`track ${i<OWN?`<span class="roman">${label(i)}</span>`:label(i)} \u00b7 ${nameOf(i)}`)+(st.snd[i]?`<button class="own" data-own>${i<OWN?'back to the clave sound':'follow the kit again'} (${KITS[homeKit(i)].name})</button>`:'')+['recordings','synthesis'].map((g,n)=>`<h2>${g}</h2><div class="list folders">${kits.map(([k,x],m)=>!!x.synth===!!n?`<button data-kit="${k}"${k===cur.k?' aria-current="true"':''}><i>${two(m+1)}</i>${x.name}</button>`:'').join('')}</div>`).join('')
   :head(KITS[folder].name,true)+`<div class="list sounds">${Object.entries(KITS[folder].sounds).map(([id,[,n]],m)=>`<button data-snd="${id}" aria-pressed="${folder===cur.k&&id===cur.id}"><i>${two(m+1)}</i>${n}</button>`).join('')}</div>`)+'</div>';
 }
 function openPick(i){picking=i;folder=null;pickUi();$('pick').showModal();$('pick').scrollTop=0}
@@ -619,7 +623,7 @@ document.addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?travel(future,past):travel(past,future);return}
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.tagName==='SELECT'||$('pick').open)return;
- if(/^[0-9]$/.test(e.key))pad(e.key==='0'?9:e.key-1);
+ if(/^[0-9]$/.test(e.key))pad(e.key==='9'?0:e.key==='0'?1:+e.key+OWN-1);
  else if(e.key===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();toggle()}
  else if(e.key.toLowerCase()==='r'){recording=!recording;ui()}
 });
