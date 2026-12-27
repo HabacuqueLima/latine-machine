@@ -1,4 +1,4 @@
-# Dream Machine Clave
+# Latine Machine
 
 A drum machine that starts from the clave. Ten columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other eight are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
 
@@ -41,7 +41,7 @@ The orange band marks beat 1. Your rhythm is saved in the browser.
 
 ## Support
 
-If you find Dream Machine Clave useful, you can support its development with a voluntary contribution:
+If you find Latine Machine useful, you can support its development with a voluntary contribution:
 
 **https://buymeacoffee.com/cafecanela**
 
