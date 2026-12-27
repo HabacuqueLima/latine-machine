@@ -1,8 +1,10 @@
 # Latine Machine
 
+**[Open the live app](https://latine-machine.pages.dev)** · [Support the project](https://buymeacoffee.com/cafecanela)
+
 A drum machine that starts from the clave. Ten columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other eight are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
 
-Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V) · [Support the project](https://buymeacoffee.com/cafecanela)
+Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
 
 ![Ten columns of grainy color rolling from dark waves up to a sunset, with the controls below](screenshot.jpg)
 
@@ -38,6 +40,14 @@ Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V) �
 | Undo and redo | Ctrl+Z and Ctrl+Shift+Z |
 
 The orange band marks beat 1. Your rhythm is saved in the browser.
+
+## Live app
+
+The app is published on **Cloudflare Pages** and is ready to use in a browser:
+
+**https://latine-machine.pages.dev**
+
+The site is updated from the `main` branch when changes are pushed to this repository.
 
 ## Support
 
