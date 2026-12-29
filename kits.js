@@ -212,8 +212,8 @@ function render(layers,sr,{bits,rate}={}){
  return out;
 }
 
-/* What each of the 10 tracks plays: the first of these roles that the kit has */
-const ROLES=[['cl','rs'],['cb','cb2','rd','fx'],['bd'],['sd'],['cp','sd2'],['ch','ma'],['oh','cr'],['lt','lc'],['mt','mc'],['ht','hc']];
+/* What each of the 8 tracks plays: the first of these roles that the kit has */
+const ROLES=[['cl','rs'],['cb','cb2','rd','fx'],['bd'],['sd'],['cp','sd2'],['ch','ma'],['oh','cr'],['mt','mc']];
 function kitTracks(k){
  const{sounds,alt}=KITS[k],used=new Set();
  // a kit may lend the same sound to two roles: the second track then looks for one not used yet

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Latine Machine</title>
-<meta name="claude:search" content="A Latin percussion drum machine and step sequencer. Ten columns of grainy, airbrushed color roll upward in an endless loop, from dark waves through a sunset horizon; two follow a selectable clave (son, rumba, bossa, samba, ijexá, bembé) and eight are written by tapping. Each beat can be split on its own. Sixteen sound kits, from congas and bongos to classic drum machines. Controls for bpm, swing, delay, reverb and mixer sit below.">
-<meta name="description" content="A drum machine that starts from Latin claves: ten columns of color roll toward the horizon, two follow the clave and eight are yours to write.">
+<meta name="claude:search" content="A Latin percussion drum machine and step sequencer. Eight columns of grainy, airbrushed color roll upward in an endless loop, from dark waves through a sunset horizon; two follow a selectable clave (son, rumba, bossa, samba, ijexá, bembé) and six are written by tapping. Each beat can be split on its own. Sixteen sound kits, from congas and bongos to classic drum machines. Controls for bpm, swing, delay, reverb and mixer sit below.">
+<meta name="description" content="A drum machine that starts from Latin claves: eight columns of color roll toward the horizon, two follow the clave and six are yours to write.">
 <meta property="og:title" content="Latine Machine">
 <meta property="og:url" content="https://latine-machine.pages.dev">
 <meta property="og:image" content="https://latine-machine.pages.dev/screenshot.jpg">
@@ -42,7 +42,7 @@ button:disabled,input:disabled{opacity:.3;cursor:default}
 #tools .lit{color:#ffa04a;font-weight:500;box-shadow:inset 0 -3px #ff8a2c}
 @media(min-width:640px){#tools span{display:block}#tools button{width:44px}}
 </style>
-<canvas id="belt" tabindex="0" role="application" aria-label="Ten columns of steps. Arrow keys choose a step, Enter toggles it, plus and minus change its strength, square brackets change how the beat is split."></canvas>
+<canvas id="belt" tabindex="0" role="application" aria-label="Eight columns of steps. Arrow keys choose a step, Enter toggles it, plus and minus change its strength, square brackets change how the beat is split."></canvas>
 <div id="over"><p id="note" aria-live="polite"></p></div>
 <div id="bar"><button id="play" aria-label="Play"></button>
 <div id="tools" role="group" aria-label="What a tap does"></div>
@@ -122,7 +122,7 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 <div class="pair big"><label for="bpm">bpm <b id="bpmv"></b><input id="bpm" type="range" min="40" max="220"></label><label for="swing">swing <b id="swingv"></b><input id="swing" type="range" min="0" max="60"></label></div>
 <div class="line" role="group" aria-label="Loop length"><span>loop, in beats</span><div class="set" id="bars"></div></div>
 <div class="line" role="group" aria-label="Beats on screen"><span>beats on screen</span><div class="set" id="views"></div></div>
-<div class="acts"><button id="undo">undo</button><button id="redo">redo</button><button id="clear" title="Clears tracks 1 to 8. The clave stays">clear</button><button id="tap">tap</button><button id="click" class="m" aria-pressed="false" title="Metronome">click</button><button id="zero">rewind</button></div>
+<div class="acts"><button id="undo">undo</button><button id="redo">redo</button><button id="clear" title="Clears tracks 1 to 6. The clave stays">clear</button><button id="tap">tap</button><button id="click" class="m" aria-pressed="false" title="Metronome">click</button><button id="zero">rewind</button></div>
 <div class="line" role="group" aria-label="Delay division"><span>delay</span><div class="set" id="divs"></div></div>
 <div class="pair"><label for="dv">delay volume <b id="dvv"></b><input id="dv" type="range" min="0" max="100"></label><label for="rv">reverb volume <b id="rvv"></b><input id="rv" type="range" min="0" max="100"></label></div>
 <label for="rev">reverb time <b id="revv"></b><input id="rev" type="range" min="0.2" max="6" step="0.1"></label>
@@ -130,8 +130,8 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 <div class="col" id="right"><div id="tracks"></div></div>
 <details><summary>help</summary>
 <p>The columns roll upward and each block sounds when its top edge reaches the line. With "hit" selected, tap a block to add or remove a hit; with the belt stopped, drag a hit up or down to make it louder or softer. Pick a number and tap a beat to split only that beat into that many steps. With "hit" selected, the underlined number shows how the last beat you touched is split. The select on each track splits the whole track.</p>
-<p>Tap the name of a track to give it a sound from any kit; the others go on following the kit. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks I and II follow the clave and cannot be written on; changing the clave never touches tracks 1 to 8. Track II can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
-<p>Keys: space plays, 1 to 8 play the sounds, 9 and 0 play I and II, R records them onto the columns, Ctrl+Z undoes.</p></details>
+<p>Tap the name of a track to give it a sound from any kit; the others go on following the kit. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks I and II follow the clave and cannot be written on; changing the clave never touches tracks 1 to 6. Track II can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
+<p>Keys: space plays, 1 to 6 play the sounds, 9 and 0 play I and II, R records them onto the columns, Ctrl+Z undoes.</p></details>
 <div class="support"><h2>enjoying latine machine?</h2><p>if you enjoy this project, consider supporting its development.</p><a href="https://buymeacoffee.com/cafecanela" target="_blank" rel="noopener noreferrer">support this project</a><p>thank you for keeping independent projects alive.</p></div>
 </section>
 </main>
@@ -163,31 +163,37 @@ const CLAVES={
  rumba12:{name:'rumba 12/8',p:'x.x..x.x.x..',a:BEMBE},
  bembe:{name:'bembé',p:BEMBE,a:'x..x..x..x..'}};
 const SECONDS=['answer','double','beat'];
-/* color, number color, volume, pan. The sounds are in kits.js. Same palette as the rings of Dream Machine V, plus two */
+/* color, number color, volume, pan. The sounds are in kits.js. Same palette as the rings of Dream Machine V */
 const TRACKS=[
  ['#ee4426','#f6efdf',85,0],['#ffbd2e','#1b1814',50,15],
  ['#3a62d8','#f6efdf',85,0],['#ffbcb2','#1b1814',65,0],
  ['#2b9478','#f6efdf',55,10],['#fc8a32','#1b1814',45,25],
- ['#58c9ea','#1b1814',45,-25],['#9264b0','#f6efdf',65,30],
- ['#35ab4c','#1b1814',80,-20],['#f6e7c8','#1b1814',60,20]
+ ['#58c9ea','#1b1814',45,-25],['#9264b0','#f6efdf',80,-20]
 ].map(([color,fg,vol,pan])=>({color,fg,vol,pan}));
 const N=TRACKS.length, OWN=2; // the first two belong to the clave
-const label=i=>i<OWN?['I','II'][i]:i-OWN+1; // Roman numerals for the clave, 1 to 8 for the written tracks
+const label=i=>i<OWN?['I','II'][i]:i-OWN+1; // Roman numerals for the clave, 1 to 6 for the written tracks
 
 /* ---------- State. t[track][beat] = strengths of the steps in that beat ---------- */
 const $=i=>document.getElementById(i), none=n=>Array(n).fill(0), KEY='dream-machine-clave-1';
 const DIVS={'1/4':1,'1/8.':.75,'1/8':.5,'1/8t':1/3,'1/16':.25};
 const q=s=>[...s].map(c=>({x:1,X:1.3,o:.5}[c]||0)), line=s=>s.split(' ').map(q);
-let st={v:3,kit:'latin',snd:none(N),view:4,clave:'son',flip:0,second:'answer',bars:1,bpm:92,swing:0,fx:{div:'1/8.',dv:35,rv:45,rev:1.4},
- t:['.... .... .... ..xx','..x. .... ..x. ....','. . . .oxxX.','Xoxo Xoxo Xoxo Xoxo','X xo X xo','.... ..x. .... ..x.','.... ..xx .... ....','x.o. o... x.o. oox'].map(line),
- mix:TRACKS.map((T,i)=>({v:T.vol,m:0,s:0,d:0,r:+(i===4||i===8)}))};
+let st={v:4,kit:'latin',snd:none(N),view:4,clave:'son',flip:0,second:'answer',bars:1,bpm:92,swing:0,fx:{div:'1/8.',dv:35,rv:45,rev:1.4},
+ t:['.... .... .... ..xx','..x. .... ..x. ....','. . . .oxxX.','Xoxo Xoxo Xoxo Xoxo','X xo X xo','.... ..xx .... ....'].map(line),
+ mix:TRACKS.map((T,i)=>({v:T.vol,m:0,s:0,d:0,r:+(i===4||i===7)}))};
 const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
 const goodT=(t,bars)=>Array.isArray(t)&&t.length===N-OWN&&t.every(x=>x.length===bars*4&&x.every(b=>DIVISIONS.includes(b.length)&&b.every(v=>num(v,0,LOUD))));
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Object.hasOwn(CLAVES,s.clave)&&[...SECONDS,'off'].includes(s.second)&&BARS.includes(s.bars)&&goodT(s.t,s.bars)&&num(s.bpm,40,220)&&num(s.swing,0,60)&&s.fx.div in DIVS&&num(s.fx.dv,0,100)&&num(s.fx.rv,0,100)&&num(s.fx.rev,.2,6)&&s.mix.length===N&&s.mix.every(x=>num(x.v,0,100))){s.v??=0;st=s}}catch{}
+// rhythms saved by older versions: first the tracks came in another order, then there were two more of them
+function upgrade(s){
+ if(!s||!Array.isArray(s.t)||s.t.length!==8||s.mix?.length!==10||s.v>=4)return s;
+ if(!(s.v>=3)){const from=[3,4,7,9,8,6,2,5];s.t=from.map(i=>s.t[i-2]);s.mix=[...s.mix.slice(0,2),...from.map(i=>s.mix[i])]}
+ // track 6 is the old 7; if that one was empty, the old 6 or 8 takes its place, with its own sound
+ const k=Object.hasOwn(KITS,s.kit)?s.kit:'latin',keep=[8,7,9].find(i=>s.t[i-2].flat().some(Boolean))??8,pick=x=>x&&[...x.slice(0,7),x[keep]];
+ if(keep!==8){s.snd??=Array(10).fill(0);const id=(keep===7?['lt','lc']:['ht','hc']).find(x=>KITS[k].sounds[x]);s.snd[keep]||=id?{k,id}:0}
+ s.t=[...s.t.slice(0,5),s.t[keep-2]];s.mix=pick(s.mix);s.snd=pick(s.snd);s.v=4;return s;
+}
+try{const s=upgrade(JSON.parse(localStorage.getItem(KEY)));if(s&&Object.hasOwn(CLAVES,s.clave)&&[...SECONDS,'off'].includes(s.second)&&BARS.includes(s.bars)&&goodT(s.t,s.bars)&&num(s.bpm,40,220)&&num(s.swing,0,60)&&s.fx.div in DIVS&&num(s.fx.dv,0,100)&&num(s.fx.rv,0,100)&&num(s.fx.rev,.2,6)&&s.mix.length===N&&s.mix.every(x=>num(x.v,0,100)))st=s}catch{}
 if(!Object.hasOwn(KITS,st.kit))st.kit='latin';if(!VIEWS[st.view])st.view=4;
-// older rhythms: the tracks came in another order. What was written keeps its sound
-if(st.v<3){const from=[3,4,7,9,8,6,2,5];st.t=from.map(i=>st.t[i-OWN]);st.mix=[...st.mix.slice(0,OWN),...from.map(i=>st.mix[i])]}
-st.v=3;st.snd=Array.from({length:N},(_,i)=>{const x=st.snd?.[i];return x&&Object.hasOwn(KITS,x.k)&&Object.hasOwn(KITS[x.k].sounds,x.id)?x:0});
+st.v=4;st.snd=Array.from({length:N},(_,i)=>{const x=st.snd?.[i];return x&&Object.hasOwn(KITS,x.k)&&Object.hasOwn(KITS[x.k].sounds,x.id)?x:0});
 /* A track follows the kit, or keeps a sound chosen for it: snd[i] = {k: kit, id: sound}.
    The clave tracks do not follow the kit: they play the Latin sounds until another is chosen */
 const homeKit=i=>i<OWN?'latin':st.kit, soundOf=i=>st.snd[i]||{k:homeKit(i),id:kitTracks(homeKit(i))[i]}, nameOf=i=>{const x=soundOf(i);return KITS[x.k].sounds[x.id][1].replace(/ \*$/,'')};
@@ -625,7 +631,7 @@ document.addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?travel(future,past):travel(past,future);return}
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.tagName==='SELECT'||$('pick').open)return;
- if(/^[0-9]$/.test(e.key))pad(e.key==='9'?0:e.key==='0'?1:+e.key+OWN-1);
+ if(/^[1-69]$|^0$/.test(e.key))pad(e.key==='9'?0:e.key==='0'?1:+e.key+OWN-1);
  else if(e.key===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();toggle()}
  else if(e.key.toLowerCase()==='r'){recording=!recording;ui()}
 });

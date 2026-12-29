@@ -2,17 +2,17 @@
 
 **[Open the live app](https://latine-machine.pages.dev)** · [Support the project](https://buymeacoffee.com/cafecanela)
 
-A drum machine that starts from the clave. Ten columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other eight are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
+A drum machine that starts from the clave. Eight columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other six are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
 
 Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
 
-![Ten columns of grainy color rolling from dark waves up to a sunset, with the controls below](screenshot.jpg)
+![Eight columns of grainy color rolling from dark waves up to a sunset, with the controls below](screenshot.jpg)
 
 ## Features
 
 - 12 claves: son, rumba, bossa nova, samba, baqueteo, tresillo, habanera, cinquillo, ijexá (two versions), son 12/8, rumba 12/8 and bembé
 - 3-2 or 2-3 direction, and a second clave track that answers, doubles or marks the beat
-- 8 tracks to write on, over a loop of 4, 8, 16 or 32 beats
+- 6 tracks to write on, over a loop of 4, 8, 16 or 32 beats
 - Each beat can be split on its own into 1, 2, 3, 4, 6 or 8 steps
 - Strength per hit: longer color plays louder
 - 16 sound kits, and each track can take a sound from any of them
@@ -31,7 +31,7 @@ Sibling of [Dream Machine V](https://github.com/HabacuqueLima/Dream-Machine-V).
 | Start and stop | the play button or space |
 | Scratch | while it plays, hold or drag the columns |
 | Move through the loop | when stopped, drag an empty step |
-| Play the sounds | tap the numbered suns, or keys 1 to 8 (9 and 0 play the clave tracks I and II) |
+| Play the sounds | tap the numbered suns, or keys 1 to 6 (9 and 0 play the clave tracks I and II) |
 | Record onto the columns | the round button or R, then play the sounds |
 | Clear one track | pull its numbered ball down |
 | Choose a sound for a track | tap its name in the mixer |
