@@ -142,7 +142,7 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 /* ---------- Easy things to change ---------- */
 const LINE=.16;                 // where the horizon sits (0 top, 1 bottom)
 const VIEWS={4:4.85,8:9.65};     // beats to fill on screen, and the total with what has already played
-let VIEW=VIEWS[8];
+let VIEW=VIEWS[4];
 const DIVISIONS=[1,2,3,4,6,8];   // steps a beat can be split into
 const BARS=[1,2,4,8], SOFT=.2, LOUD=1.5;
 const BRAKE=.9, HOLD=220;        // seconds of tape stop; milliseconds of contact that hold the belt while it plays
@@ -178,15 +178,14 @@ const label=i=>i<OWN?['I','II'][i]:i-OWN+1; // Roman numerals for the clave, 1 t
 const $=i=>document.getElementById(i), none=n=>Array(n).fill(0), KEY='dream-machine-clave-1';
 const DIVS={'1/4':1,'1/8.':.75,'1/8':.5,'1/8t':1/3,'1/16':.25};
 const q=s=>[...s].map(c=>({x:1,X:1.3,o:.5}[c]||0)), line=s=>s.split(' ').map(q);
-let st={v:3,kit:'latin',snd:none(N),view:8,clave:'son',flip:0,second:'answer',bars:2,bpm:92,swing:0,fx:{div:'1/8.',dv:35,rv:45,rev:1.4},
- t:['.... .... .... ..xx','..x. .... ..x. ....','. . . .oxxX.','Xoxo Xoxo Xoxo Xoxo','X xo X xo','.... ..x. .... ..x.','.... ..xx .... ....','x.o. o... x.o. oox'].map(s=>[...line(s),...line(s)]),
+let st={v:3,kit:'latin',snd:none(N),view:4,clave:'son',flip:0,second:'answer',bars:1,bpm:92,swing:0,fx:{div:'1/8.',dv:35,rv:45,rev:1.4},
+ t:['.... .... .... ..xx','..x. .... ..x. ....','. . . .oxxX.','Xoxo Xoxo Xoxo Xoxo','X xo X xo','.... ..x. .... ..x.','.... ..xx .... ....','x.o. o... x.o. oox'].map(line),
  mix:TRACKS.map((T,i)=>({v:T.vol,m:0,s:0,d:0,r:+(i===4||i===8)}))};
 const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
 const goodT=(t,bars)=>Array.isArray(t)&&t.length===N-OWN&&t.every(x=>x.length===bars*4&&x.every(b=>DIVISIONS.includes(b.length)&&b.every(v=>num(v,0,LOUD))));
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Object.hasOwn(CLAVES,s.clave)&&[...SECONDS,'off'].includes(s.second)&&BARS.includes(s.bars)&&goodT(s.t,s.bars)&&num(s.bpm,40,220)&&num(s.swing,0,60)&&s.fx.div in DIVS&&num(s.fx.dv,0,100)&&num(s.fx.rv,0,100)&&num(s.fx.rev,.2,6)&&s.mix.length===N&&s.mix.every(x=>num(x.v,0,100))){s.v??=0;st=s}}catch{}
-if(!Object.hasOwn(KITS,st.kit))st.kit='latin';if(!VIEWS[st.view])st.view=8;
-// older rhythms: the loop had half the bars, and the tracks came in another order. What was written keeps its sound
-if(st.v<2&&st.bars<8){st.bars*=2;st.t=st.t.map(x=>[...x,...x.map(b=>[...b])])}
+if(!Object.hasOwn(KITS,st.kit))st.kit='latin';if(!VIEWS[st.view])st.view=4;
+// older rhythms: the tracks came in another order. What was written keeps its sound
 if(st.v<3){const from=[3,4,7,9,8,6,2,5];st.t=from.map(i=>st.t[i-OWN]);st.mix=[...st.mix.slice(0,OWN),...from.map(i=>st.mix[i])]}
 st.v=3;st.snd=Array.from({length:N},(_,i)=>{const x=st.snd?.[i];return x&&Object.hasOwn(KITS,x.k)&&Object.hasOwn(KITS[x.k].sounds,x.id)?x:0});
 /* A track follows the kit, or keeps a sound chosen for it: snd[i] = {k: kit, id: sound}.
