@@ -130,7 +130,7 @@ dialog .own{width:100%;margin:12px 0 0;min-height:44px;border-radius:9px;backgro
 <div class="col" id="right"><div id="tracks"></div></div>
 <details><summary>help</summary>
 <p>The columns roll upward and each block sounds when its top edge reaches the line. With "hit" selected, tap a block to add or remove a hit; with the belt stopped, drag a hit up or down to make it louder or softer. Pick a number and tap a beat to split only that beat into that many steps. With "hit" selected, the underlined number shows how the last beat you touched is split. The select on each track splits the whole track.</p>
-<p>Tap the name of a track to give it a sound from any kit; the others go on following the kit. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks I and II follow the clave and cannot be written on; changing the clave never touches tracks 1 to 6. Track II can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
+<p>Tap the name of a track to give it a sound from any kit; it stays until you choose another kit, which changes tracks 1 to 6 together. The clave tracks always keep the Latin sounds, unless you choose others for them. Double-click or double-tap any slider to return it to its default. To clear one track, pull its numbered ball down, above the line or in the mixer. When stopped, drag an empty block to roll the columns. While it plays, hold the belt or drag it to scratch; the clock keeps running, so letting go falls back in time. Stop slows down like tape and returns to beat 1, marked by the orange band. Record wav saves everything you hear, up to 10 minutes. Tracks I and II follow the clave and cannot be written on; changing the clave never touches tracks 1 to 6. Track II can answer the clave, double it or mark the beat; tap the lit button again to switch it off.</p>
 <p>Keys: space plays, 1 to 6 play the sounds, 9 and 0 play I and II, R records them onto the columns, Ctrl+Z undoes.</p></details>
 <div class="support"><h2>enjoying latine machine?</h2><p>if you enjoy this project, consider supporting its development.</p><a href="https://buymeacoffee.com/cafecanela" target="_blank" rel="noopener noreferrer">support this project</a><p>thank you for keeping independent projects alive.</p></div>
 </section>
@@ -194,7 +194,7 @@ function upgrade(s){
 try{const s=upgrade(JSON.parse(localStorage.getItem(KEY)));if(s&&Object.hasOwn(CLAVES,s.clave)&&[...SECONDS,'off'].includes(s.second)&&BARS.includes(s.bars)&&goodT(s.t,s.bars)&&num(s.bpm,40,220)&&num(s.swing,0,60)&&s.fx.div in DIVS&&num(s.fx.dv,0,100)&&num(s.fx.rv,0,100)&&num(s.fx.rev,.2,6)&&s.mix.length===N&&s.mix.every(x=>num(x.v,0,100)))st=s}catch{}
 if(!Object.hasOwn(KITS,st.kit))st.kit='latin';if(!VIEWS[st.view])st.view=4;
 st.v=4;st.snd=Array.from({length:N},(_,i)=>{const x=st.snd?.[i];return x&&Object.hasOwn(KITS,x.k)&&Object.hasOwn(KITS[x.k].sounds,x.id)?x:0});
-/* A track follows the kit, or keeps a sound chosen for it: snd[i] = {k: kit, id: sound}.
+/* A track follows the kit, or plays a sound chosen for it until the kit changes: snd[i] = {k: kit, id: sound}.
    The clave tracks do not follow the kit: they play the Latin sounds until another is chosen */
 const homeKit=i=>i<OWN?'latin':st.kit, soundOf=i=>st.snd[i]||{k:homeKit(i),id:kitTracks(homeKit(i))[i]}, nameOf=i=>{const x=soundOf(i);return KITS[x.k].sounds[x.id][1].replace(/ \*$/,'')};
 const allSounds=()=>TRACKS.map((_,i)=>{const x=soundOf(i);return x.k+'/'+x.id});
@@ -590,7 +590,9 @@ $('pick').onclick=e=>{
 };
 const secondNow=()=>CLAVES[st.clave].agogo&&st.second!=='off'?'answer':st.second; // the ijexá always answers with its low bell
 const setBpm=v=>{rebase(()=>st.bpm=Math.max(40,Math.min(220,Math.round(v))));ui()};
-$('play').onclick=toggle;$('kit').onchange=e=>{st.kit=e.target.value;e.target.blur();ui();useKit();const own=st.snd.slice(OWN).filter(Boolean).length;if(own)note(own+(own>1?' tracks keep their own sounds.':' track keeps its own sound.'),4000)};Object.keys(VIEWS).forEach(n=>$('view'+n).onclick=()=>{st.view=+n;ui()});$('rec').onclick=()=>{recording=!recording;ui()};
+$('play').onclick=toggle;// a new kit takes over every written track, also those with a sound of their own; only the clave tracks stay as they are
+$('kit').onchange=e=>{st.kit=e.target.value;st.snd=st.snd.map((x,i)=>i<OWN?x:0);e.target.blur();ui();useKit()};
+Object.keys(VIEWS).forEach(n=>$('view'+n).onclick=()=>{st.view=+n;ui()});$('rec').onclick=()=>{recording=!recording;ui()};
 $('wav').onclick=()=>take?stopTake():pending?saveTake():startTake().catch(()=>{take=null;takeUi();note('Could not record in this browser.',4000)});$('toss').onclick=()=>{pending=null;note('');takeUi()};
 $('undo').onclick=()=>travel(past,future);$('redo').onclick=()=>travel(future,past);
 $('clear').onclick=()=>{remember();st.t=st.t.map(x=>x.map(b=>none(b.length)));ui()};
