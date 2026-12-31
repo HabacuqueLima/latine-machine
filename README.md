@@ -1,6 +1,6 @@
 # Latine Machine
 
-**[Open the live app](https://latine-machine.pages.dev)** · [Support the project](https://buymeacoffee.com/cafecanela)
+**[Open the live app](https://latine-machine.pages.dev)** · [Support the project](https://buymeacoffee.com/habacuque)
 
 A drum machine that starts from the clave. Eight columns of steps roll toward the horizon: the first two, I and II, always play the Latin clave you choose, and the other six are yours to write. Change the clave and the rest of the rhythm stays as it is. It runs in the browser, with nothing to install.
 
@@ -53,7 +53,7 @@ The site is updated from the `main` branch when changes are pushed to this repos
 
 If you find Latine Machine useful, you can support its development with a voluntary contribution:
 
-**https://buymeacoffee.com/cafecanela**
+**https://buymeacoffee.com/habacuque**
 
 ## Run it on your computer
 
